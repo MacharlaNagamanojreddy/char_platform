@@ -22,7 +22,7 @@ export function securityHeaders(req: Request, res: Response, next: NextFunction)
   res.setHeader("X-Content-Type-Options", "nosniff");
 
   // Prevent clickjacking
-  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
 
   // Enable XSS protection (legacy, modern browsers use CSP)
   res.setHeader("X-XSS-Protection", "1; mode=block");
@@ -36,14 +36,15 @@ export function securityHeaders(req: Request, res: Response, next: NextFunction)
   // Restricts resource loading to prevent XSS and injection attacks
   const cspDirectives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // Allow inline for Vite HMR in dev
-    "style-src 'self' 'unsafe-inline'",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
+    "style-src 'self' 'unsafe-inline' https:",
     "img-src 'self' data: https:",
-    "font-src 'self' data:",
-    "connect-src 'self' https: wss:",
-    "frame-ancestors 'none'",
+    "font-src 'self' data: https:",
+    "connect-src 'self' https: wss: ws:",
+    "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self'",
+    "object-src 'none'",
   ];
 
   res.setHeader("Content-Security-Policy", cspDirectives.join("; "));
@@ -56,7 +57,6 @@ export function securityHeaders(req: Request, res: Response, next: NextFunction)
   // Restrict access to browser features
   const permissionsPolicy = [
     "accelerometer=()",
-    "ambient-light-sensor=()",
     "autoplay=()",
     "camera=()",
     "geolocation=()",
