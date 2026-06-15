@@ -2,8 +2,9 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLoginUrl } from "@/const";
-import { Zap, Brain, MessageSquare, FileUp, BarChart3, Settings } from "lucide-react";
+import { Zap, Brain, MessageSquare, FileUp, BarChart3, Settings, LogOut } from "lucide-react";
 import { useLocation } from "wouter";
+import { useState } from "react";
 
 /**
  * CHAR Platform - Home Page
@@ -12,8 +13,19 @@ import { useLocation } from "wouter";
  * and quick access to main features.
  */
 export default function Home() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const [, setLocation] = useLocation();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await logout();
+    } catch (error) {
+      console.error("Logout failed:", error);
+      setIsLoggingOut(false);
+    }
+  };
 
   if (!isAuthenticated) {
     return (
@@ -83,8 +95,20 @@ export default function Home() {
             <Brain className="w-8 h-8 text-blue-400" />
             <h1 className="text-2xl font-bold text-white">CHAR</h1>
           </div>
-          <div className="text-sm text-slate-400">
-            Welcome, <span className="text-blue-400 font-semibold">{user?.name || user?.email}</span>
+          <div className="flex items-center gap-4">
+            <div className="text-sm text-slate-400">
+              Welcome, <span className="text-blue-400 font-semibold">{user?.name || user?.email}</span>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-slate-400 hover:text-white hover:bg-slate-800"
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              {isLoggingOut ? "Logging out..." : "Logout"}
+            </Button>
           </div>
         </div>
       </header>
@@ -94,7 +118,10 @@ export default function Home() {
         {/* Dashboard Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Quick Stats */}
-          <Card className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors" onClick={() => setLocation("/projects")}>
+          <Card 
+            className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors"
+            onClick={() => setLocation("/projects")}
+          >
             <CardHeader className="pb-3">
               <CardTitle className="text-white flex items-center gap-2">
                 <Brain className="w-5 h-5 text-blue-400" />
@@ -108,7 +135,10 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors" onClick={() => setLocation("/workflows")}>
+          <Card 
+            className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors"
+            onClick={() => setLocation("/workflows")}
+          >
             <CardHeader className="pb-3">
               <CardTitle className="text-white flex items-center gap-2">
                 <Zap className="w-5 h-5 text-cyan-400" />
@@ -122,7 +152,10 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors" onClick={() => setLocation("/documents")}>
+          <Card 
+            className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors"
+            onClick={() => setLocation("/documents")}
+          >
             <CardHeader className="pb-3">
               <CardTitle className="text-white flex items-center gap-2">
                 <FileUp className="w-5 h-5 text-purple-400" />
@@ -141,45 +174,41 @@ export default function Home() {
         <div className="mt-8 space-y-4">
           <h2 className="text-xl font-bold text-white">Quick Actions</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Button
-              variant="outline"
-              className="border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4"
+            <div
+              className="border border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4 rounded-lg cursor-pointer transition-colors"
               onClick={() => setLocation("/projects")}
             >
               <Brain className="w-6 h-6 mb-2 text-blue-400" />
               <span className="font-semibold">New Project</span>
               <span className="text-xs text-slate-400">Create a new AI project</span>
-            </Button>
+            </div>
 
-            <Button
-              variant="outline"
-              className="border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4"
+            <div
+              className="border border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4 rounded-lg cursor-pointer transition-colors"
               onClick={() => setLocation("/workflows")}
             >
               <Zap className="w-6 h-6 mb-2 text-cyan-400" />
               <span className="font-semibold">New Workflow</span>
               <span className="text-xs text-slate-400">Design a multi-agent workflow</span>
-            </Button>
+            </div>
 
-            <Button
-              variant="outline"
-              className="border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4"
+            <div
+              className="border border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4 rounded-lg cursor-pointer transition-colors"
               onClick={() => setLocation("/documents")}
             >
               <FileUp className="w-6 h-6 mb-2 text-purple-400" />
               <span className="font-semibold">Upload Document</span>
               <span className="text-xs text-slate-400">Add knowledge source</span>
-            </Button>
+            </div>
 
-            <Button
-              variant="outline"
-              className="border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4"
+            <div
+              className="border border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4 rounded-lg cursor-pointer transition-colors"
               onClick={() => setLocation("/settings")}
             >
               <Settings className="w-6 h-6 mb-2 text-green-400" />
               <span className="font-semibold">Settings</span>
               <span className="text-xs text-slate-400">Configure preferences</span>
-            </Button>
+            </div>
           </div>
         </div>
 
