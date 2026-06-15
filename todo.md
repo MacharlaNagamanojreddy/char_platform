@@ -12,8 +12,8 @@
 - [x] Implement JWT authentication and session management
 - [x] Implement role-based access control (admin/user)
 - [x] Create Zod schemas for input validation
-- [ ] Implement rate limiting middleware
-- [ ] Implement CSRF protection
+- [x] Implement rate limiting middleware (wired to /api/trpc and /api/files)
+- [x] Implement CSRF protection (wired to /api/trpc)
 - [x] Create error handling and logging utilities
 - [x] Setup environment configuration management
 

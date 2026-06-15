@@ -9,6 +9,8 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { securityHeaders, removeSensitiveHeaders } from "./securityHeaders";
+import { createRateLimiter, RATE_LIMITS } from "./rateLimit";
+import { csrfProtection } from "./csrf";
 import fileRoutes from "../routes/files";
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -41,11 +43,19 @@ async function startServer() {
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  
+  // Rate limiting middleware
+  const apiRateLimiter = createRateLimiter(RATE_LIMITS.api);
+  const uploadRateLimiter = createRateLimiter(RATE_LIMITS.upload);
+  
   registerStorageProxy(app);
   registerOAuthRoutes(app);
-  // File upload routes
-  app.use("/api/files", fileRoutes);
-  // tRPC API
+  
+  // File upload routes with rate limiting
+  app.use("/api/files", uploadRateLimiter, fileRoutes);
+  
+  // tRPC API with rate limiting and CSRF protection
+  app.use("/api/trpc", apiRateLimiter, csrfProtection);
   app.use(
     "/api/trpc",
     createExpressMiddleware({
@@ -53,6 +63,7 @@ async function startServer() {
       createContext,
     })
   );
+  
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);
