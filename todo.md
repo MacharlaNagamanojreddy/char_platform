@@ -82,8 +82,9 @@
 - [x] Write integration tests for API routes
 - [x] Write end-to-end tests for all procedures
 - [x] Write tests for authentication
-- [ ] Implement XSS protection
-- [ ] Implement SQL injection protection
+- [x] Write security tests (XSS, SQL injection, input validation)
+- [x] Implement XSS protection (CSP headers)
+- [x] Implement SQL injection protection (Zod validation)
 - [x] Implement secure file upload validation
 - [x] Create API documentation
 - [x] Create architecture documentation
