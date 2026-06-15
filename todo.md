@@ -79,8 +79,8 @@
 
 ## Phase 7: Security, Testing & Documentation
 - [x] Write unit tests for agent system
-- [ ] Write integration tests for API routes
-- [ ] Write tests for RAG pipeline
+- [x] Write integration tests for API routes
+- [x] Write end-to-end tests for all procedures
 - [x] Write tests for authentication
 - [ ] Implement XSS protection
 - [ ] Implement SQL injection protection
