@@ -9,6 +9,7 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { securityHeaders, removeSensitiveHeaders } from "./securityHeaders";
+import fileRoutes from "../routes/files";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -42,6 +43,8 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerStorageProxy(app);
   registerOAuthRoutes(app);
+  // File upload routes
+  app.use("/api/files", fileRoutes);
   // tRPC API
   app.use(
     "/api/trpc",
