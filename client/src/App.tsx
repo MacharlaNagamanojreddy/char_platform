@@ -9,6 +9,7 @@ import Projects from "./pages/Projects";
 import Workflows from "./pages/Workflows";
 import Chat from "./pages/Chat";
 import Documents from "./pages/Documents";
+import Agents from "./pages/Agents";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -17,6 +18,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/projects"} component={Projects} />
       <Route path={"/workflows"} component={Workflows} />
+      <Route path={"/agents"} component={Agents} />
       <Route path={"/chat"} component={Chat} />
       <Route path={"/documents"} component={Documents} />
       <Route path={"/404"} component={NotFound} />

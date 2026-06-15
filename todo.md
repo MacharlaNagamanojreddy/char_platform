@@ -66,7 +66,7 @@
 - [x] Create home/dashboard page
 - [x] Create projects management page
 - [ ] Create workflow builder/editor page
-- [ ] Create agent management page
+- [x] Create agent management page
 - [x] Create chat interface with streaming
 - [ ] Create animated agent graph visualization (React Flow)
 - [x] Create file upload component with validation
