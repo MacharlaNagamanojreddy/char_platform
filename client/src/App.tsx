@@ -10,6 +10,8 @@ import Workflows from "./pages/Workflows";
 import Chat from "./pages/Chat";
 import Documents from "./pages/Documents";
 import Agents from "./pages/Agents";
+import Settings from "./pages/Settings";
+import AuditLogs from "./pages/AuditLogs";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -21,6 +23,8 @@ function Router() {
       <Route path={"/agents"} component={Agents} />
       <Route path={"/chat"} component={Chat} />
       <Route path={"/documents"} component={Documents} />
+      <Route path={"/settings"} component={Settings} />
+      <Route path={"/audit-logs"} component={AuditLogs} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
