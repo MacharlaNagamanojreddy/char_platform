@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLoginUrl } from "@/const";
 import { Zap, Brain, MessageSquare, FileUp, BarChart3, Settings } from "lucide-react";
+import { useLocation } from "wouter";
 
 /**
  * CHAR Platform - Home Page
@@ -12,6 +13,7 @@ import { Zap, Brain, MessageSquare, FileUp, BarChart3, Settings } from "lucide-r
  */
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
 
   if (!isAuthenticated) {
     return (
@@ -92,7 +94,7 @@ export default function Home() {
         {/* Dashboard Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Quick Stats */}
-          <Card className="bg-slate-900 border-slate-800">
+          <Card className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors" onClick={() => setLocation("/projects")}>
             <CardHeader className="pb-3">
               <CardTitle className="text-white flex items-center gap-2">
                 <Brain className="w-5 h-5 text-blue-400" />
@@ -106,7 +108,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card className="bg-slate-900 border-slate-800">
+          <Card className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors" onClick={() => setLocation("/workflows")}>
             <CardHeader className="pb-3">
               <CardTitle className="text-white flex items-center gap-2">
                 <Zap className="w-5 h-5 text-cyan-400" />
@@ -120,7 +122,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card className="bg-slate-900 border-slate-800">
+          <Card className="bg-slate-900 border-slate-800 cursor-pointer hover:border-slate-700 transition-colors" onClick={() => setLocation("/documents")}>
             <CardHeader className="pb-3">
               <CardTitle className="text-white flex items-center gap-2">
                 <FileUp className="w-5 h-5 text-purple-400" />
@@ -142,6 +144,7 @@ export default function Home() {
             <Button
               variant="outline"
               className="border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4"
+              onClick={() => setLocation("/projects")}
             >
               <Brain className="w-6 h-6 mb-2 text-blue-400" />
               <span className="font-semibold">New Project</span>
@@ -151,6 +154,7 @@ export default function Home() {
             <Button
               variant="outline"
               className="border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4"
+              onClick={() => setLocation("/workflows")}
             >
               <Zap className="w-6 h-6 mb-2 text-cyan-400" />
               <span className="font-semibold">New Workflow</span>
@@ -160,6 +164,7 @@ export default function Home() {
             <Button
               variant="outline"
               className="border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4"
+              onClick={() => setLocation("/documents")}
             >
               <FileUp className="w-6 h-6 mb-2 text-purple-400" />
               <span className="font-semibold">Upload Document</span>
@@ -169,6 +174,7 @@ export default function Home() {
             <Button
               variant="outline"
               className="border-slate-700 text-slate-300 hover:bg-slate-800 h-auto flex flex-col items-start p-4"
+              onClick={() => setLocation("/settings")}
             >
               <Settings className="w-6 h-6 mb-2 text-green-400" />
               <span className="font-semibold">Settings</span>
